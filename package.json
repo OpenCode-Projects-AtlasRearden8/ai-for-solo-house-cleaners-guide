@@ -1,0 +1,17 @@
+{
+  "name": "calm-clean-quote-kit",
+  "version": "1.0.0",
+  "private": true,
+  "description": "A plain-English AI manual and printable toolkit for solo house cleaners and small crews.",
+  "license": "MIT",
+  "author": "Asdale Dynamics, LLC",
+  "engines": {
+    "node": ">=20"
+  },
+  "scripts": {
+    "build": "node scripts/build.mjs",
+    "pretest": "node scripts/build.mjs",
+    "test": "node --test tests/*.test.mjs",
+    "serve": "node scripts/serve.mjs"
+  }
+}

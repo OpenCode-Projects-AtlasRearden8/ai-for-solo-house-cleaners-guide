@@ -1,0 +1,258 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Quote Worksheet | Calm Clean Quote Kit</title>
+  <meta name="description" content="Printable quote worksheet with an offline calculator for house cleaners: hours, rate, costs, cushion, and effective hourly rate.">
+  <link rel="stylesheet" href="../assets/style.css">
+</head>
+<body class="printable-page">
+  <a class="skip-link" href="#main">Skip to content</a>
+  <header class="site-header">
+    <div class="header-inner">
+      <a class="brand" href="../index.html" aria-label="Calm Clean Quote Kit home">
+        <span class="brand-mark" aria-hidden="true">CQ</span>
+        <span class="brand-text">
+          <span class="brand-name">Calm Clean Quote Kit</span>
+          <span class="brand-sub">An Asdale Dynamics field guide</span>
+        </span>
+      </a>
+      <nav class="site-nav" aria-label="Main navigation">
+        <a href="../index.html">Home</a>
+        <a href="../index.html#guides">Guides</a>
+        <a href="../printables.html" aria-current="page">Printables</a>
+        <a href="../guide/privacy-and-client-data.html">Privacy</a>
+      </nav>
+    </div>
+  </header>
+
+  <div class="print-toolbar no-print">
+    <p>Quote worksheet · two pages · the calculator runs on this device and sends nothing.</p>
+    <div class="button-row">
+      <a class="button button-secondary button-small" href="../printables.html">All printables</a>
+      <button type="button" class="button button-clay button-small" data-print>Print this sheet</button>
+    </div>
+  </div>
+
+  <main id="main" class="sheet">
+    <header class="sheet-header">
+      <div>
+        <p class="sheet-brand">Calm Clean Quote Kit · Quote worksheet</p>
+        <h1 class="sheet-title">Price the work, not the vibe</h1>
+        <p class="sheet-kicker">Use a job code on this sheet. Keep the client's name, address, and access details in your secure business records.</p>
+      </div>
+      <div class="sheet-mark">Job code<br>not client name</div>
+    </header>
+
+    <section class="sheet-section" aria-label="Quote details">
+      <div class="field-grid field-grid-4">
+        <label class="field">
+          <span>Job code</span>
+          <input type="text" name="jobCode" autocomplete="off">
+        </label>
+        <label class="field">
+          <span>Walkthrough date</span>
+          <input type="text" name="walkthroughDate" autocomplete="off">
+        </label>
+        <label class="field">
+          <span>Prepared by</span>
+          <input type="text" name="preparedBy" autocomplete="off">
+        </label>
+        <label class="field">
+          <span>Quote valid until</span>
+          <input type="text" name="validUntil" autocomplete="off">
+        </label>
+      </div>
+    </section>
+
+    <form data-quote-form novalidate>
+      <section class="sheet-section" aria-labelledby="step-time">
+        <h2 id="step-time">1. Time and rate</h2>
+        <div class="calc-layout">
+          <div class="calc-panel">
+            <h3>Your numbers</h3>
+            <div class="field-grid field-grid-2">
+              <label class="field">
+                <span>Base cleaning hours</span>
+                <input type="number" name="baseHours" min="0" step="0.25" inputmode="decimal">
+              </label>
+              <label class="field">
+                <span>Extra task hours</span>
+                <input type="number" name="extraHours" min="0" step="0.25" inputmode="decimal">
+              </label>
+              <label class="field">
+                <span>Target hourly rate ($)</span>
+                <input type="number" name="hourlyRate" min="0" step="1" inputmode="decimal">
+              </label>
+              <label class="field">
+                <span>Add-on charges ($)</span>
+                <input type="number" name="addOns" min="0" step="1" inputmode="decimal">
+              </label>
+              <label class="field">
+                <span>Supplies ($)</span>
+                <input type="number" name="supplies" min="0" step="1" inputmode="decimal">
+              </label>
+              <label class="field">
+                <span>Travel / parking ($)</span>
+                <input type="number" name="travel" min="0" step="1" inputmode="decimal">
+              </label>
+              <label class="field">
+                <span>Other direct costs ($)</span>
+                <input type="number" name="other" min="0" step="1" inputmode="decimal">
+              </label>
+              <label class="field">
+                <span>Contingency cushion (%)</span>
+                <input type="number" name="contingencyPct" min="0" step="1" value="10" inputmode="decimal">
+              </label>
+              <label class="field">
+                <span>Round quote up to</span>
+                <select name="roundTo">
+                  <option value="0">Exact cents</option>
+                  <option value="5" selected>$5</option>
+                  <option value="10">$10</option>
+                  <option value="25">$25</option>
+                </select>
+              </label>
+            </div>
+            <p class="small-note"><strong>Add-on charges</strong> are flat amounts you have already priced. The cushion is a percentage of labor plus direct costs, not of add-on charges.</p>
+          </div>
+
+          <aside class="calc-result" aria-label="Calculated quote">
+            <h3>Suggested quote</h3>
+            <div class="calc-row"><span>Total hours</span><span id="resultHours">—</span></div>
+            <div class="calc-row"><span>Labor</span><span id="resultLabor">—</span></div>
+            <div class="calc-row"><span>Direct costs</span><span id="resultDirect">—</span></div>
+            <div class="calc-row"><span>Subtotal before cushion</span><span id="resultSubtotal">—</span></div>
+            <div class="calc-row"><span>Contingency cushion</span><span id="resultBuffer">—</span></div>
+            <div class="calc-row calc-row-total"><span>Quote</span><span id="resultQuote">—</span></div>
+            <div class="calc-row"><span>Effective hourly rate</span><span id="resultEffective">—</span></div>
+            <p class="calc-note" id="rateNote" aria-live="polite">The calculator needs JavaScript. You can print this sheet blank and use the arithmetic backup on page 2.</p>
+          </aside>
+        </div>
+
+        <div class="quote-total-line">
+          <strong>Quote to send to the client</strong>
+          <span class="total-blank" aria-hidden="true"></span>
+        </div>
+      </section>
+    </form>
+
+    <section class="sheet-section" aria-labelledby="step-check">
+      <h2 id="step-check">2. Check before you send</h2>
+      <ul class="check-list check-list-2">
+        <li class="check-item"><input type="checkbox" id="q1"><label for="q1">Every room and main task is listed in the scope.</label></li>
+        <li class="check-item"><input type="checkbox" id="q2"><label for="q2">Common exclusions are written down.</label></li>
+        <li class="check-item"><input type="checkbox" id="q3"><label for="q3">Each add-on has a separate price.</label></li>
+        <li class="check-item"><input type="checkbox" id="q4"><label for="q4">Payment terms and quote expiry are included.</label></li>
+        <li class="check-item"><input type="checkbox" id="q5"><label for="q5">I checked the arithmetic with a calculator.</label></li>
+        <li class="check-item"><input type="checkbox" id="q6"><label for="q6">If AI helped draft it, I used a job code and removed private details.</label></li>
+      </ul>
+    </section>
+
+    <footer class="sheet-footer-note">
+      <span>Calm Clean Quote Kit · Quote worksheet · Asdale Dynamics, LLC · MIT License</span>
+      <span>Page 1 of 2 · calculator runs locally in your browser</span>
+    </footer>
+
+    <div class="page-break" role="separator" aria-label="Page 2: arithmetic backup"></div>
+
+    <header class="sheet-header">
+      <div>
+        <p class="sheet-brand">Calm Clean Quote Kit · Quote worksheet · Page 2</p>
+        <h2 class="sheet-title">Show your math</h2>
+        <p class="sheet-kicker">Use this side when you want the arithmetic on paper, when the calculator is not handy, or when you need to explain the price to a client.</p>
+      </div>
+      <div class="sheet-mark">Job code: <span class="inline-line" style="min-width: 3.5rem;"></span></div>
+    </header>
+
+    <section class="sheet-section" aria-labelledby="step-math">
+      <h2 id="step-math">3. Arithmetic backup</h2>
+      <table class="math-backup">
+        <thead>
+          <tr>
+            <th scope="col">Line</th>
+            <th scope="col">How to work it out</th>
+            <th scope="col">Your numbers</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>Labor</td>
+            <td>(base hours + extra hours) × target hourly rate</td>
+            <td>&nbsp;</td>
+          </tr>
+          <tr>
+            <td>Direct costs</td>
+            <td>supplies + travel / parking + other direct costs</td>
+            <td>&nbsp;</td>
+          </tr>
+          <tr>
+            <td>Subtotal</td>
+            <td>labor + direct costs + add-on charges</td>
+            <td>&nbsp;</td>
+          </tr>
+          <tr>
+            <td>Cushion</td>
+            <td>(labor + direct costs) × contingency percentage</td>
+            <td>&nbsp;</td>
+          </tr>
+          <tr>
+            <td>Raw quote</td>
+            <td>subtotal + cushion</td>
+            <td>&nbsp;</td>
+          </tr>
+          <tr>
+            <td>Rounded quote</td>
+            <td>raw quote rounded up to your chosen step</td>
+            <td>&nbsp;</td>
+          </tr>
+          <tr>
+            <td>Effective hourly</td>
+            <td>rounded quote ÷ total hours</td>
+            <td>&nbsp;</td>
+          </tr>
+        </tbody>
+      </table>
+      <p class="small-note">If the rounded quote is below what you need, do not quietly shrink the cushion. Recheck the hours, the rate, or the scope, then reprice before you send it.</p>
+    </section>
+
+    <section class="sheet-section" aria-labelledby="step-notes">
+      <h2 id="step-notes">4. Notes for the client conversation</h2>
+      <div class="field-grid field-grid-2">
+        <label class="field">
+          <span>Tasks the client asked about most</span>
+          <textarea rows="3"></textarea>
+        </label>
+        <label class="field">
+          <span>What is not included unless added</span>
+          <textarea rows="3"></textarea>
+        </label>
+        <label class="field">
+          <span>Add-ons and prices discussed</span>
+          <textarea rows="3"></textarea>
+        </label>
+        <label class="field">
+          <span>Follow-up date and next step</span>
+          <textarea rows="3"></textarea>
+        </label>
+      </div>
+    </section>
+
+    <footer class="sheet-footer-note">
+      <span>Calm Clean Quote Kit · Quote worksheet · Asdale Dynamics, LLC · MIT License</span>
+      <span>Page 2 of 2 · keep completed sheets with your business records</span>
+    </footer>
+  </main>
+
+  <footer class="site-footer">
+    <div class="footer-inner">
+      <p class="footer-brand">The Calm Clean Quote Kit</p>
+      <p class="footer-meta">Built and published by <strong>Asdale Dynamics, LLC</strong> · <a href="../license.html">MIT License</a> · <a href="../printables.html">All printables</a></p>
+    </div>
+  </footer>
+
+  <script src="../assets/quote.js" defer></script>
+  <script src="../assets/site.js" defer></script>
+</body>
+</html>
